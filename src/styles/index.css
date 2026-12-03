@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-forest: #16342b;
+    --color-cream: #fdfbf7;
+    --color-sage: #718b74;
+    --color-orange: #e85934;
+  }
+
+  body {
+    background-color: #fdfbf7;
+    color: #1c2421;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #e85934;
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Editorial card & sheet micro-animations */
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes popHeart {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: popHeart 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Leaflet Map styling for Foodeee */
+.leaflet-container {
+  font-family: inherit !important;
+  background-color: #f7f4ee !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(22, 52, 43, 0.1) !important;
+  border-radius: 1rem !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px -4px rgba(22, 52, 43, 0.12) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  color: #16342b !important;
+  font-weight: 700 !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  border-bottom-color: rgba(22, 52, 43, 0.08) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #fdfbf7 !important;
+  color: #e85934 !important;
+}
+
+.leaflet-tooltip {
+  border-radius: 0.75rem !important;
+  border: 1px solid rgba(22, 52, 43, 0.1) !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 8px 20px -4px rgba(22, 52, 43, 0.15) !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 25px -5px rgba(22, 52, 43, 0.15), 0 8px 10px -6px rgba(22, 52, 43, 0.1) !important;
+  border: 1px solid rgba(22, 52, 43, 0.08) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: inherit !important;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff !important;
+}
+
+/* Smooth pulse for current user location marker */
+@keyframes user-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(232, 89, 52, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgba(232, 89, 52, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(232, 89, 52, 0);
+  }
+}
+
+.user-location-pulse {
+  animation: user-pulse 2s infinite;
+}
+
+/* Subtle warm tint for OpenStreetMap tiles */
+.leaflet-tile-pane {
+  filter: contrast(102%) brightness(99%) saturate(90%);
+}
+
+/* Safe area inset for mobile phones with bottom home indicators */
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+}
+
+.bottom-bar-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
